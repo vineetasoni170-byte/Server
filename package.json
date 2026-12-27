@@ -1,0 +1,1 @@
+{"name":"mcp-proxy","scripts":{"start":"node index.js"}}
