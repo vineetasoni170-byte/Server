@@ -1,0 +1,12 @@
+const http = require("http");
+http.createServer((req, res) => {
+  const p = http.request({
+    hostname: "179.237.102.20",
+    port: 28048,
+    path: req.url,
+    method: req.method,
+    headers: { ...req.headers, host: "179.237.102.20:28048" }
+  }, (r) => { res.writeHead(r.statusCode, r.headers); r.pipe(res); });
+  p.on("error", (e) => { res.writeHead(502); res.end(e.message); });
+  req.pipe(p);
+}).listen(process.env.PORT || 3000);
