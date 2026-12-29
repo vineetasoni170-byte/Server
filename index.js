@@ -4,10 +4,6 @@ http.createServer((req, res) => {
     res.writeHead(404, { "Content-Type": "application/json" });
     return res.end('{"error":"not_found"}');
   }
-  if (req.method === "GET" && !req.headers["mcp-session-id"]) {
-    res.writeHead(405, { "Content-Type": "application/json", "Allow": "POST" });
-    return res.end('{"jsonrpc":"2.0","error":{"code":-32000,"message":"Method Not Allowed"}}');
-  }
   const p = http.request({
     hostname: "179.237.102.20",
     port: 28048,
